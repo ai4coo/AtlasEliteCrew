@@ -8,8 +8,12 @@ It is made for mining first, and also tells you about landing pads, shields, int
 
 - [Install](#install)
 - [The panels](#the-panels)
-- [Spoken calls](#spoken-calls)
-- [Settings](#settings)
+- [The app window](#the-app-window)
+  - [Overlay tab](#overlay-tab)
+  - [Voice tab](#voice-tab)
+  - [Messages tab](#messages-tab)
+  - [Settings tab](#settings-tab): [Transparency](#transparency), [Size](#size), [Minerals to highlight](#minerals-to-highlight), [Panels](#panels), [Themes](#themes), [Hotkey](#hotkey), [Behavior](#behavior), [Files](#files), [About](#about)
+- [Game events](#game-events)
 - [Files and privacy](#files-and-privacy)
 - [When something is wrong](#when-something-is-wrong)
 
@@ -22,13 +26,13 @@ Download the file for your system from the [Releases page](https://github.com/ai
 | Windows 10 or 11, 64-bit | `AtlasEliteCrew-Setup-<version>-win-x64.zip` |
 | Linux, 64-bit Intel or AMD | `atlaselitecrew_<version>_amd64.deb` |
 
-This is a beta. There is no Mac version. `SHA256SUMS` on the same page lists the checksum of each file; [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md) says how to check a download.
+There is no Mac version. `SHA256SUMS` on the same page lists the checksum of each file; [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md) says how to check a download.
 
 ### Windows
 
 Windows 10 or 11, 64-bit.
 
-1. Unpack `AtlasEliteCrew-Setup-<version>-win-x64.zip` and open the `.msi` inside. The beta is not signed, so Windows may show "Unknown publisher": choose **More info**, then **Run anyway**.
+1. Unpack `AtlasEliteCrew-Setup-<version>-win-x64.zip` and open the `.msi` inside. The installer is not signed, so Windows may show "Unknown publisher": choose **More info**, then **Run anyway**.
 2. Leave **Run after install?** on, and the app opens when setup ends.
 3. In the game's graphics options, choose **Borderless** or **Windowed**. In exclusive fullscreen nothing can be drawn over the game, and the app tells you so.
 
@@ -62,7 +66,7 @@ They show while the game is on the screen, also while you use another program, s
 - The game reports a depleted rock only when a prospector limpet hits it again. The app then says "Depleted" and the card goes away.
 - Below the cards are the prospector and collector limpets in flight, and how many your ship can fly. The game doesn't report when a collector limpet ends, so that number is an estimate, shown with `~`.
 
-**Cargo Hold** (right): your limpets, each refined mineral in tons, and how full the hold is. The limpets turn red when few are left. Below is the mining time, from the first rock you prospect until you enter supercruise or jump.
+**Cargo Hold** (right): your limpets, each refined mineral in tons, and how full the hold is. The limpets turn red when few are left. Below is the mining time, from the first rock you prospect until you enter supercruise or jump, and your pace: the tons that came aboard in that time by the hour, limpets left out. It is worked out again with each ton.
 
 **Hotspots** (top): the hotspots of a ring when you map it, and again when you drop out of supercruise there. The panel stays for 60 seconds, or until you jump to another system.
 
@@ -72,84 +76,233 @@ They show while the game is on the screen, also while you use another program, s
 
 Click **Adjust panels** at the top of the app's window, drag a panel where you want it, and click **Done adjusting**. Each panel can also be placed by side and height under **Panels**, or put on the desktop instead of the game window. Two panels never share a place: one that would lie on another goes to the nearest free place, also when the other one grows.
 
-## Spoken calls
+## The app window
 
-The app says the hotspots of a ring, the minerals you switched on at or above their percentage, cores, and depleted rocks. It also says the game events you switch on, such as "Docking granted. Pad 9" or "Shields down". Every call has its own switch under the **Voice** tab.
+The window has four tabs: **Overlay**, **Voice**, **Messages**, and **Settings**, the icon with two sliders at the right end. It opens where you left it, at the size you left it. A change takes effect at once. Hold a minus or plus to run through a number, or click the number and type it.
 
-The voice comes from a speech model that runs on your own computer, Breeze-TTS-2 by BreezeBlue. Every section of the **Voice** tab has a voice of its own, under its switches: pick **Female** or **Male** and a seed. Another seed is another voice. **Test** speaks a call of that section in its voice. The messages have their voice in the **Messages** tab. Changing between voices loads nothing again, so different voices take no longer than one.
+### Overlay tab
 
-- **Get the model:** read the license, then click **Accept and download**. The download is 2.5 GB. If aiVoiceTools has the same 4-bit file, the app uses that one and downloads nothing.
-- **The model's license allows research and non-commercial use only**: the [BreezeBlue Research and Non-Commercial License Agreement](https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE). It covers what the voice says too, so a monetized video or stream with this voice needs BreezeBlue's permission. The voice of Windows or Linux is not affected.
-- **Every call is spoken live.** The model loads when the game starts, or when you test the voice, and leaves the graphics memory when the game closes.
-- It needs a graphics card with Vulkan. Without one, without the model, and while the model loads, the voice of Windows speaks, or eSpeak NG on Linux.
+What the panels show.
 
-### Game events
+<p align="center"><img src="docs/img/tab-overlay.png" alt="The Overlay tab: the events panel, the mining panels and the game events, each with a switch"></p>
 
-The **Voice** and **Overlay** tabs list the same 40 events, each tab with switches of its own, so an event can be spoken, shown, both or neither. A few are on at first; **Defaults** brings those back.
+| Section | What is in it |
+|---|---|
+| At the top | **Events panel** shows or hides the line at the bottom of the game. **Each event stays** sets for how long, 60 seconds at first |
+| Mining | A switch each for the panels **Rocks and limpets**, **Cargo Hold** and **Hotspots of a ring** |
+| Game events | **All on**, **All off** and **Defaults** for all the events below |
+| Game and ship, Navigation, Science and Exploration, Combat, Missions and community goals | A switch for every event. [Game events](#game-events) lists them all |
 
-| Group | Events | On at first |
+### Voice tab
+
+What the app says, and in which voice.
+
+<p align="center"><img src="docs/img/tab-voice.png" alt="The Voice tab: spoken calls, volume, the two voice models and the mining calls"> <img src="docs/img/tab-voice-combat.png" alt="Further down in the Voice tab: the combat events, the two alarm sounds and the voice of that section"></p>
+
+| Section | What is in it |
+|---|---|
+| At the top | **Spoken calls** turns the voice on or off, then the volume and the voice model |
+| Mining | The hotspots of a ring, minerals at or above their percentage, core rocks, depleted rocks |
+| Game events | **All on**, **All off** and **Defaults** for all the events below |
+| Game and ship, Navigation, Science and Exploration, Combat, Missions and community goals | A switch for every event, the same list as in the **Overlay** tab. **Combat** also has the two alarm sounds |
+
+Mining and each group of events have a voice of their own, under their switches: pick **Female** or **Male** and a voice number. **Test** speaks a call of that section in its voice.
+
+The voice comes from a speech model that runs on your own computer. There are two, and you pick one at the top of the **Voice** tab:
+
+| | Breeze | Phonon |
 |---|---|---|
-| Game and ship | Welcome, game mode, Cargo Hold, cargo scooped, cargo bought, cargo sold, partial refuel, repair | Welcome (voice); cargo bought and sold, partial refuel, repair (both) |
-| Navigation | Destination, next star without fuel, jump started, arrived in a system, approaching a body, docking granted, docking refused, limpet reminder, fuel left, jump boost | Destination, arrived in a system, docking granted and docking refused (both), jump started and limpet reminder (voice) |
-| Science and Exploration | Discovery scan, signals found, signals on a body, all bodies found, codex entry, material collected, new material, life form sampled | Discovery scan (overlay) |
-| Combat | Under attack, shields, hull damage, interdicted, dropping into a threat, fighter destroyed, fighter ready | Hull damage and interdicted (both), under attack, shields and fighter destroyed (voice) |
-| Missions and community goals | Missions at login, mission has a new destination, mission complete, mission failed, community goal, community goal joined, community goal reward | Mission complete (overlay) |
+| Runs on | The graphics card, with Vulkan | The processor, on two threads that let the game go first |
+| First choice with | More than 12 GB of graphics memory | 12 GB or less, or no graphics card |
+| Voices | Any number you like, each another voice | Two female and two male ones: 1 is American, 2 is British |
+| Download | 2.5 GB | 66 MB |
+| License | Research and non-commercial use only | Apache License 2.0 |
 
-- The welcome comes once for each start of the game, when your ship has loaded: "Welcome, Deadly Rear Admiral Jameson. You are in Jameson Memorial at 21 18 UTC". It names your combat rank and the higher of your Federation and Empire ranks, or "Commander" without one. Away from a station it names the system.
-- The limpet reminder comes as you dock. With a refinery: "You currently have 40 limpets in your cargo hold. Don't forget to purchase limpets before you undock from Jameson Memorial". With a limpet controller of any kind and no refinery: "Your ship has a limpet controller and 40 limpets in your cargo hold". Other ships get none.
-- A destination is told two seconds after you select it, so going through a list stays silent. For another system it tells the distance and the jumps of the plotted route, and whether you can refuel at its star; for a place in the same system, its name. A body you scanned also tells its rings: "Destination, body 5. 2 rings, metal rich and icy". A station tells its type, such as "Destination, Jameson Memorial. Orbis station", when its signal was found in the system or you docked there before. The jumps along a route don't repeat it.
-- The next star is told only when you can't refuel there, and not when the destination has just said so.
-- Several refuels or repairs in a row become one call, with the total. The game names a repaired module only by a code word, so modules are counted.
-- A drop into a threat tells its level. A place without a threat stays silent.
-- A jump to another system shows the next star and whether it has fuel. Entering supercruise is only spoken.
-- The arrival in a system tells its security. While you are pledged to a power it also tells what the ship shows above the fuel gauge: "You are allied here" in a system your power controls, "You are hostile here" in one another power controls. Without a pledge, or where no power is in control, it says neither.
-- Signals and materials that come in a burst are gathered into one call.
-- The Cargo Hold is told when it reaches empty, 20%, 40%, 60%, 80% or full, on the way up or down. The same level is told again only after the hold has moved a tenth of its size away from it. Empty is told every time, also when only limpets are left. While the Cargo Hold panel shows, it is left out of the line at the bottom.
-- "Under attack" is said once for each attack, and only while your cockpit is not in combat mode; in combat mode it is only shown, when its **Overlay** switch is on. An attack counts as over after a minute in which the game reports no more of it.
-- Two alarms have a sound of their own, each with a switch under **Combat** in the **Voice** tab, on at first: one when you are under attack, also only outside combat mode, and one when you are being interdicted, in any mode. Each plays its sound, then the spoken call, then the sound once more. When the call is switched off, the sound plays once. Nothing else is spoken in between.
-- The interdiction alarm comes as soon as the game shows that you are being pulled out of supercruise, with "You are being interdicted". Who it was is told when the game writes it down.
-- Danger is spoken before anything else that waits.
+The first choice counts only until you pick a model yourself, and a Breeze voice you had before stays.
 
-### Messages
+- **Get the model:** read the license, then click **Accept and download**. If aiVoiceTools has the same model, the app uses that one and downloads nothing. For Phonon it needs all four voices the app offers.
+- **Breeze's license allows research and non-commercial use only**: the [BreezeBlue Research and Non-Commercial License Agreement](https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE). It covers what the voice says too, so a monetized video or stream with this voice needs BreezeBlue's permission. Phonon 31M English by Gradium and its voices are under the [Apache License 2.0](https://huggingface.co/gradium/phonon-31m-en/blob/a924866d9e6e2ad91fc3c797d3ef28587f021026/LICENSE). The voice of Windows or Linux is not affected.
+- **Every call is spoken live.** The model loads when the game starts, or when you test the voice, and leaves the memory when the game closes. Phonon begins to speak while the rest of the call is still being made.
+- Without the model, without a graphics card for Breeze, and while the model loads, the voice of Windows speaks, or eSpeak NG on Linux.
 
-The **Messages** tab lists every kind of message, each with a **Voice** and an **Overlay** switch. A message tells who it is from, then its text. The overlay shows it in the line at the bottom.
+### Messages tab
+
+Every kind of message, each with a **Voice** and an **Overlay** switch. A message tells who it is from, then its text. The overlay shows it in the line at the bottom. All messages share one voice, picked at the top of the tab, where **All on**, **All off** and **Defaults** are too.
+
+<p align="center"><img src="docs/img/tab-messages.png" alt="The Messages tab: every kind of message with a Voice and an Overlay switch"></p>
 
 | From | Kinds | On at first |
 |---|---|---|
-| Players | Direct, team, friends, squadron, system chat, local chat, voice chat | Direct, team and friends (both) |
+| Players | Direct, team, friends, squadron, system chat, local chat, voice chat | Direct, team, friends, system chat and voice chat (both), local chat (overlay) |
 | The game | Stations, security ships, pirates, other ships, other messages | None |
 | You | Messages you send | None |
 
 When stations and ships send messages faster than the voice can speak, only the newest of each kind is spoken. Messages from players are all spoken.
 
-## Settings
+### Settings tab
 
-<p align="center"><img src="docs/img/settings.png" alt="The four tabs of the app's window: Settings, Voice, Overlay and Messages" width="1000"></p>
+The top tells what the app sees: the game's window, your commander and ship, the journal it reads, and which voice speaks. Problems and the offer to download the voice model show there too. When two games run, a button follows the other one. Below are nine sections that open with a click on their title.
 
-The app's window has four tabs. **Voice** holds the volume, what is said, and the voice of each section. **Overlay** holds the panels to show, how long each event stays, and which events are shown. **Messages** holds the kinds of messages to speak and show, and their voice. **Settings** holds the rest, in sections that open with a click on their title. The window opens where you left it, at the size you left it.
+<p align="center"><img src="docs/img/tab-settings.png" alt="The Settings tab with its nine sections closed"></p>
 
-| Section of Settings | What is in it |
+#### Transparency
+
+**Overall opacity** sets how see-through all panels are, text included. **Dark backing** is only the dark plate behind the text: 60% at first and never under 40%, so that the text stays readable. Each panel can have an opacity of its own; **Overall** gives it the common one again.
+
+<p align="center"><img src="docs/img/section-transparency.png" alt="The Transparency section: overall opacity, dark backing and the opacity of each panel"></p>
+
+#### Size
+
+The size of all panels together, and of each panel on top of that, from 50% to 300%. 100% is the normal size.
+
+<p align="center"><img src="docs/img/section-size.png" alt="The Size section: one size for all panels and one for each"></p>
+
+#### Minerals to highlight
+
+A switch and a percentage for each mineral. One that is on has a mark on every rock. At or above its percentage its row is lit and the voice calls it out. The ones that are on stand at the top of the list. At first these are on:
+
+| From | Minerals |
 |---|---|
-| Transparency | The opacity of all panels, of the dark backing alone, and of each panel |
-| Size | The size of all panels together, and of each panel. 100% is the normal size |
-| Minerals to highlight | Which minerals to mark and call out, and from what percentage |
-| Panels | Show or hide each panel, and its place |
-| Themes | Fade, outline around the text, and colors |
-| Hotkey | The keys that hide and show the panels: click them and press the new ones, or have none |
-| Behavior | When limpets turn red, how long hotspots stay, when to hide the panels, and what to do with the game window |
-| Files | Opens the settings, positions and theme files |
-| About | A link to the project, a donation code and link, the license, and the license of the voice model |
+| 10% | Alexandrite, Bastnasite, Benitoite, Diamond, Iridium, Low Temperature Diamonds, Monazite, Musgravite, Void Opals |
+| 20% | Grandidierite |
+| 30% | Periclase Dunite, Platinum, Rhodplumsite, Ruby, Sapphire, Serendibite, Thortveitite |
 
-Hold a minus or plus to run through a number, or click the number and type it. A change takes effect at once. The journal folder, the commander to follow and every single color are in the text files that **Files** opens. The app reads the settings and positions again as soon as you save them; colors from the theme file show the next time you open the app.
+<p align="center"><img src="docs/img/section-minerals.png" alt="The Minerals to highlight section: a switch and a percentage for each mineral, the ones that are on first"></p>
+
+#### Panels
+
+For each of the four panels: show or hide it, its side (left, center, right) and height (top, upper, center, bottom), and how far to move it from there. **Place on the desktop, not the game** keeps it at one place on the screen. **Reset position** puts one panel back, **Reset all positions** all of them. Dragging them with **Adjust panels** is often quicker.
+
+<p align="center"><img src="docs/img/section-panels.png" alt="The Panels section: side, height and position of each panel"></p>
+
+#### Themes
+
+How long a panel takes to fade in, the dark outline around the text, which keeps it readable near a star, and the main and accent colors.
+
+<p align="center"><img src="docs/img/section-themes.png" alt="The Themes section: fade, text outline, main color and accent color"></p>
+
+#### Hotkey
+
+The keys that hide and show all panels, **Ctrl+Shift+F10** at first. Click them and press the new ones together; Esc keeps the old ones. The app tells you when another program already has them. **No hotkey** turns it off.
+
+<p align="center"><img src="docs/img/section-hotkey.png" alt="The Hotkey section: the keys that hide and show the panels"></p>
+
+#### Behavior
+
+- **Limpets turn red at** a number you choose, 10 at first. **Hotspots stay** for 60 seconds at first.
+- **Hide the panels**: in maps, stations and the codex (on at first), in the system and surface scanners, in the cockpit's side panels, or while the pointer is over them.
+- **Game window**: bring the game to the front when the app opens or when you minimize it, keep the panels always on top if they stay behind the game (Windows only), and keep them while you use another app (on at first).
+
+<p align="center"><img src="docs/img/section-behavior.png" alt="The Behavior section: limpets, hotspots, when to hide the panels, and the game window"></p>
+
+#### Files
+
+Opens the settings, the positions and the theme as text files. The journal folder, the commander to follow, the game program's name and every single color are only there. The app reads the settings and positions again as soon as you save them; colors from the theme file show the next time you open the app.
+
+<p align="center"><img src="docs/img/section-files.png" alt="The Files section: buttons for the settings, positions and theme files"></p>
+
+#### About
+
+A link to the project, a donation code and link, the license, and the credits and licenses of both voice models.
+
+<p align="center"><img src="docs/img/section-about.png" alt="The About section: the project link, the donation code, the license and the voice models"></p>
+
+## Game events
+
+The **Overlay** and **Voice** tabs list the same 40 events, each tab with switches of its own, so an event can be shown, spoken, both or neither. "On" tells what is switched on at first.
+
+### Game and ship
+
+| Event | What it tells | Voice | Overlay |
+|---|---|---|---|
+| Welcome | Your ranks and name, where you are, the time | on |  |
+| Game mode | Main game, Operation or CQC |  |  |
+| Cargo Hold | Empty, 20, 40, 60, 80% and full |  |  |
+| Cargo scooped | What it is, and whether it is stolen |  |  |
+| Cargo bought | What, how many tons, and for how much | on | on |
+| Cargo sold | What, how many tons, and for how much | on | on |
+| Partial refuel | How many tons, and for how much | on | on |
+| Repair | Hull, paint or modules, and for how much | on | on |
+
+- The welcome comes once for each start of the game, when your ship has loaded: "Welcome, Deadly Rear Admiral Jameson. You are in Jameson Memorial at 21 18 UTC". It names your combat rank and the higher of your Federation and Empire ranks, or "Commander" without one. Away from a station it names the system.
+- Several refuels or repairs in a row become one call, with the total. The game names a repaired module only by a code word, so modules are counted.
+- The Cargo Hold is told when it reaches empty, 20%, 40%, 60%, 80% or full, on the way up or down. The same level is told again only after the hold has moved a tenth of its size away from it. Empty is told every time, also when only limpets are left. While the Cargo Hold panel shows, it is left out of the line at the bottom.
+
+### Navigation
+
+| Event | What it tells | Voice | Overlay |
+|---|---|---|---|
+| Destination | When you select one: how far, and its star | on | on |
+| Next star without fuel | Only when you can't refuel there |  |  |
+| Jump started | The next star. Supercruise is only spoken | on |  |
+| Arrived in a system | Security, allied or hostile, if you are wanted | on | on |
+| Approaching a body | With its gravity once scanned |  |  |
+| Docking granted | The landing pad's number | on | on |
+| Docking refused | With the reason | on | on |
+| Limpet reminder | As you dock, with how many you have | on |  |
+| Fuel left | Each time the small tank is refilled |  |  |
+| Jump boost | From a neutron star or white dwarf |  |  |
+
+- A destination is told two seconds after you select it, so going through a list stays silent. For another system it tells the distance and the jumps of the plotted route, and whether you can refuel at its star; for a place in the same system, its name. A body you scanned also tells its rings: "Destination, body 5. 2 rings, metal rich and icy". A station tells its type, such as "Destination, Jameson Memorial. Orbis station", when its signal was found in the system or you docked there before. The jumps along a route don't repeat it.
+- The next star is told only when you can't refuel there, and not when the destination has just said so.
+- A jump to another system tells the next star and whether it has fuel. Entering supercruise is only spoken.
+- The arrival in a system tells its security. While you are pledged to a power it also tells what the ship shows above the fuel gauge: "You are allied here" in a system your power controls, "You are hostile here" in one another power controls. Without a pledge, or where no power is in control, it says neither.
+- The spoken calls of one trip don't repeat themselves: a destination that was told with its name and star is only "your destination" as you jump there and arrive, and a stop on the way is named once. The overlay shows everything each time.
+- The limpet reminder comes as you dock. With a refinery: "You currently have 40 limpets in your cargo hold. Don't forget to purchase limpets before you undock from Jameson Memorial". With a limpet controller of any kind and no refinery: "Your ship has a limpet controller and 40 limpets in your cargo hold". Other ships get none.
+
+### Science and Exploration
+
+| Event | What it tells | Voice | Overlay |
+|---|---|---|---|
+| Discovery scan | How many bodies, and how much is known |  | on |
+| Signals found | Stations, carriers, emissions, in one call |  |  |
+| Signals on a body | Biological, geological and others |  |  |
+| All bodies found | The system is complete |  |  |
+| Codex entry | What was scanned, and whether it is new |  |  |
+| Material collected | What and how much |  |  |
+| New material | Found for the first time |  |  |
+| Life form sampled | Which sample of the three |  |  |
+
+- Signals and materials that come in a burst are gathered into one call.
+
+### Combat
+
+| Event | What it tells | Voice | Overlay |
+|---|---|---|---|
+| Under attack | Your ship, fighter or SRV. Not in combat mode | on |  |
+| Shields | When they go down or come back | on |  |
+| Hull damage | At each 20 percent step | on | on |
+| Interdicted | By whom | on | on |
+| Dropping into a threat | The threat level, and what it is |  |  |
+| Fighter destroyed | Your own, launched from the ship | on |  |
+| Fighter ready | Rebuilt in the hangar |  |  |
+
+- "Under attack" is said once for each attack, and only while your cockpit is not in combat mode; in combat mode it is only shown, when its **Overlay** switch is on. An attack counts as over after a minute in which the game reports no more of it.
+- Two alarms have a sound of their own, each with a switch under **Combat** in the **Voice** tab, on at first: one when you are under attack, also only outside combat mode, and one when you are being interdicted, in any mode. Each plays its sound, then the spoken call, then the sound once more. When the call is switched off, the sound plays once. Nothing else is spoken in between.
+- The interdiction alarm comes as soon as the game shows that you are being pulled out of supercruise, with "You are being interdicted". Who it was is told when the game writes it down.
+- A drop into a threat tells its level. A place without a threat stays silent.
+- Danger is spoken before anything else that waits.
+
+### Missions and community goals
+
+| Event | What it tells | Voice | Overlay |
+|---|---|---|---|
+| Missions at login | Active, failed and finished ones |  |  |
+| Mission has a new destination | Where to go now |  |  |
+| Mission complete | With the reward |  | on |
+| Mission failed | As soon as it fails |  |  |
+| Community goal | When its tier or your share changes |  |  |
+| Community goal joined | With its name |  |  |
+| Community goal reward | How many credits |  |  |
 
 ## Files and privacy
 
-Nothing about your game is stored or sent. The app only reads the game's journal folder and, on Windows, the game's own display settings, to know whether it runs in fullscreen. At launch it looks through your older journals once for the rings you scanned and the types of stations. It connects to the internet only when you click to download the voice model. The links under **About** open in your browser.
+Nothing about your game is stored or sent. The app only reads the game's journal folder and, on Windows, the game's own display settings, to know whether it runs in fullscreen. At launch it looks through your older journals once for the rings you scanned and the types of stations. It connects to the internet only when you click to download a voice model. The links under **About** open in your browser.
 
 | What | On Windows | On Linux |
 |---|---|---|
 | Settings, positions, theme, the place of the app's window, and the app's own error log | `%APPDATA%\AtlasEliteCrew` | `~/.config/AtlasEliteCrew` |
-| Voice model and the voices you have used | `%LOCALAPPDATA%\AtlasEliteCrew` | `~/.local/share/AtlasEliteCrew` |
+| Voice models and the voices you have used | `%LOCALAPPDATA%\AtlasEliteCrew` | `~/.local/share/AtlasEliteCrew` |
 
 Both stay when the app is removed. Delete them by hand if you no longer want them. [PRIVACY.md](PRIVACY.md) has the details.
 

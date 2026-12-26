@@ -8,6 +8,7 @@ Atlas Elite Crew is a small program that runs on your own computer. It has no ac
 - On Windows, the game's own display settings, to know whether it runs in fullscreen.
 - On Linux, your Steam library list, to find the game's journal folder.
 - The list of running programs and the game's window, to know when the game runs and where to draw the panels.
+- How much memory your graphics card has, to suggest a voice model that fits.
 
 The panels and the voice can show and speak messages other players send you in the game. Those messages stay on your computer and are not saved by the app.
 
@@ -16,15 +17,15 @@ The panels and the voice can show and speak messages other players send you in t
 | What | On Windows | On Linux |
 |---|---|---|
 | Settings, positions, theme, the place of the app's window, and the app's own error log (`errors.log`, up to 1 MB, with one earlier file) | `%APPDATA%\AtlasEliteCrew` | `~/.config/AtlasEliteCrew` |
-| The voice model, if you download it, and the voices you have used | `%LOCALAPPDATA%\AtlasEliteCrew` | `~/.local/share/AtlasEliteCrew` |
+| The voice models you download, and the voices you have used | `%LOCALAPPDATA%\AtlasEliteCrew` | `~/.local/share/AtlasEliteCrew` |
 
 It keeps no history of your game. What the voice says is not saved. These folders stay when you remove the app; delete them by hand if you no longer want them.
 
 ## Internet connections
 
-The app connects to the internet only when you click **Accept and download** for the voice model. It then downloads one file of 2.5 GB from Hugging Face (`huggingface.co`), which sees your internet address as with any download. Hugging Face's own privacy policy covers that. If aiVoiceTools on the same computer already has the file, the app uses it and downloads nothing. The voice then runs on your own computer.
+The app connects to the internet only when you click **Accept and download** for a voice model. It then downloads that model from Hugging Face (`huggingface.co`): 2.5 GB for Breeze, 66 MB for Phonon. Hugging Face sees your internet address, as with any download, and its own privacy policy covers that. If aiVoiceTools on the same computer already has the model, the app uses it and downloads nothing. The voice then runs on your own computer.
 
-The links in the window (the project page, the donation page at PayPal, and the license of the voice model) open in your own browser, and only when you click them.
+The links in the window (the project page, the donation page at PayPal, and the licenses of the voice models) open in your own browser, and only when you click them.
 
 Atlas Elite Crew does not check for updates by itself.
 
