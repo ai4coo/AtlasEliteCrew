@@ -76,6 +76,10 @@ They show while the game is on the screen, also while you use another program, s
 
 Click **Adjust panels** at the top of the app's window, drag a panel where you want it, and click **Done adjusting**. Each panel can also be placed by side and height under **Panels**, or put on the desktop instead of the game window. Two panels never share a place: one that would lie on another goes to the nearest free place, also when the other one grows.
 
+<p align="center"><img src="docs/img/adjust-panels.png" alt="The four panels with a frame around each while they are being moved, filled with sample data" width="800"></p>
+
+While you move them, the panels show sample data, so you see how large they get.
+
 ## The app window
 
 The window has four tabs: **Overlay**, **Voice**, **Messages**, and **Settings**, the icon with two sliders at the right end. It opens where you left it, at the size you left it. A change takes effect at once. Hold a minus or plus to run through a number, or click the number and type it.
@@ -101,7 +105,7 @@ What the app says, and in which voice.
 
 | Section | What is in it |
 |---|---|
-| At the top | **Spoken calls** turns the voice on or off, then the volume and the voice model |
+| At the top | **Spoken calls** turns the voice on or off, then the volume, the voice model and what it does now, and the graphics card with its free memory |
 | Mining | The hotspots of a ring, minerals at or above their percentage, core rocks, depleted rocks |
 | Game events | **All on**, **All off** and **Defaults** for all the events below |
 | Game and ship, Navigation, Science and Exploration, Combat, Missions and community goals | A switch for every event, the same list as in the **Overlay** tab. **Combat** also has the two alarm sounds |
@@ -122,7 +126,7 @@ The first choice counts only until you pick a model yourself, and a Breeze voice
 
 - **Get the model:** read the license, then click **Accept and download**. If aiVoiceTools has the same model, the app uses that one and downloads nothing. For Phonon it needs all four voices the app offers.
 - **Breeze's license allows research and non-commercial use only**: the [BreezeBlue Research and Non-Commercial License Agreement](https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE). It covers what the voice says too, so a monetized video or stream with this voice needs BreezeBlue's permission. Phonon 31M English by Gradium and its voices are under the [Apache License 2.0](https://huggingface.co/gradium/phonon-31m-en/blob/a924866d9e6e2ad91fc3c797d3ef28587f021026/LICENSE). The voice of Windows or Linux is not affected.
-- **Every call is spoken live.** The model loads when the game starts, or when you test the voice, and leaves the memory when the game closes. Phonon begins to speak while the rest of the call is still being made.
+- **Every call is spoken live.** The model loads when the game starts, or when you test the voice, and leaves the memory when the game closes. When you pick the other model, the one before leaves it at once, so only one is ever loaded. Phonon begins to speak while the rest of the call is still being made.
 - Without the model, without a graphics card for Breeze, and while the model loads, the voice of Windows speaks, or eSpeak NG on Linux.
 
 ### Messages tab
@@ -141,7 +145,7 @@ When stations and ships send messages faster than the voice can speak, only the 
 
 ### Settings tab
 
-The top tells what the app sees: the game's window, your commander and ship, the journal it reads, and which voice speaks. Problems and the offer to download the voice model show there too. When two games run, a button follows the other one. Below are nine sections that open with a click on their title.
+The top tells what the app sees: the game's window, your commander and ship, the journal it reads, which voice speaks, and the graphics card with its free memory. That is the memory no program uses, the same count as in Task Manager. Problems and the offer to download the voice model show there too. When two games run, a button follows the other one. Below are nine sections that open with a click on their title.
 
 <p align="center"><img src="docs/img/tab-settings.png" alt="The Settings tab with its nine sections closed"></p>
 
@@ -224,7 +228,7 @@ The **Overlay** and **Voice** tabs list the same 40 events, each tab with switch
 | Partial refuel | How many tons, and for how much | on | on |
 | Repair | Hull, paint or modules, and for how much | on | on |
 
-- The welcome comes once for each start of the game, when your ship has loaded: "Welcome, Deadly Rear Admiral Jameson. You are in Jameson Memorial at 21 18 UTC". It names your combat rank and the higher of your Federation and Empire ranks, or "Commander" without one. Away from a station it names the system.
+- The welcome comes once for each start of the game, when your ship has loaded: "Welcome, Deadly Rear Admiral Jameson. You are in Jameson Memorial at 21 18 Universal Time". It names your combat rank and the higher of your Federation and Empire ranks, or "Commander" without one. Away from a station it names the system.
 - Several refuels or repairs in a row become one call, with the total. The game names a repaired module only by a code word, so modules are counted.
 - The Cargo Hold is told when it reaches empty, 20%, 40%, 60%, 80% or full, on the way up or down. The same level is told again only after the hold has moved a tenth of its size away from it. Empty is told every time, also when only limpets are left. While the Cargo Hold panel shows, it is left out of the line at the bottom.
 

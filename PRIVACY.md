@@ -8,7 +8,7 @@ Atlas Elite Crew is a small program that runs on your own computer. It has no ac
 - On Windows, the game's own display settings, to know whether it runs in fullscreen.
 - On Linux, your Steam library list, to find the game's journal folder.
 - The list of running programs and the game's window, to know when the game runs and where to draw the panels.
-- How much memory your graphics card has, to suggest a voice model that fits.
+- How much memory your graphics card has and how much of it is free, to suggest a voice model that fits and to show the free memory in the **Voice** and **Settings** tabs.
 
 The panels and the voice can show and speak messages other players send you in the game. Those messages stay on your computer and are not saved by the app.
 
