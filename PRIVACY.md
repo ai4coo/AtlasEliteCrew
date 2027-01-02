@@ -16,10 +16,10 @@ The panels and the voice can show and speak messages other players send you in t
 
 | What | On Windows | On Linux |
 |---|---|---|
-| Settings, positions, theme, the place of the app's window, and the app's own error log (`errors.log`, up to 1 MB, with one earlier file) | `%APPDATA%\AtlasEliteCrew` | `~/.config/AtlasEliteCrew` |
+| Settings, positions, theme, your mining spots (`mining-spots.txt`), the place of the app's window, and the app's own error log (`errors.log`, up to 1 MB, with one earlier file) | `%APPDATA%\AtlasEliteCrew` | `~/.config/AtlasEliteCrew` |
 | The voice models you download, and the voices you have used | `%LOCALAPPDATA%\AtlasEliteCrew` | `~/.local/share/AtlasEliteCrew` |
 
-It keeps no history of your game. What the voice says is not saved. These folders stay when you remove the app; delete them by hand if you no longer want them.
+It keeps no other history of your game: only your mining spots, that is the planet, the place and the tons of each mineral you refined there in an SRV, so it can list them when you come back. To remove a spot, close the app and delete its line in `mining-spots.txt`. What the voice says is not saved. These folders stay when you remove the app; delete them by hand if you no longer want them.
 
 ## Internet connections
 

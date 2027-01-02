@@ -8,6 +8,7 @@ Atlas Elite Crew includes software by others. The full license texts are in [THI
 | [Breeze-TTS-2.cpp](https://github.com/HoppouAI/Breeze-TTS-2.cpp) by HoppouAI, commit `2904b9ad126c07363e8a6c9afa08f73e3309075b` | Apache-2.0; changed for this app |
 | Vulkan-Headers and Vulkan-Hpp by The Khronos Group | Apache-2.0 or MIT |
 | SPIRV-Headers by The Khronos Group | MIT |
+| [WiX Toolset](https://github.com/wixtoolset/wix) 6.0.2, small parts of it in the Windows installer | MS-RL |
 | Rust libraries, each named with its text in the list | MIT or Apache-2.0; a few under Unicode-3.0 or Zlib |
 
 The voice models are not part of the app. The app offers to download one after the player accepts its license:

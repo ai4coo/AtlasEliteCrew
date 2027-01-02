@@ -58,6 +58,8 @@ You can open the app before the game or in the middle of a trip. It never repeat
 
 They show while the game is on the screen, also while you use another program, such as a browser on a second monitor; a window that lies over the game covers them. They go away when the game is minimized or closed. **Keep panels while you use another app** under **Behavior** turns this off. **Ctrl+Shift+F10** hides them all and brings them back.
 
+While you are on foot, nothing is shown. The panels come back when you board your ship or the SRV. The voice goes on.
+
 **Rocks and limpets** (left)
 
 - Every prospected rock is a card with all its minerals and percentages, the newest on top. The list holds as many cards as the prospector controllers of your ship can fly limpets. Multi limpet controllers are not counted; without a prospector controller the list holds four. A new rock takes the place of the oldest.
@@ -66,9 +68,11 @@ They show while the game is on the screen, also while you use another program, s
 - The game reports a depleted rock only when a prospector limpet hits it again. The app then says "Depleted" and the card goes away.
 - Below the cards are the prospector and collector limpets in flight, and how many your ship can fly. The game doesn't report when a collector limpet ends, so that number is an estimate, shown with `~`.
 
-**Cargo Hold** (right): your limpets, each refined mineral in tons, and how full the hold is. The limpets turn red when few are left. Below is the mining time, from the first rock you prospect until you enter supercruise or jump, and your pace: the tons that came aboard in that time by the hour, limpets left out. It is worked out again with each ton.
+**Cargo Hold** (right): your limpets, each refined mineral in tons, and how full the hold is. The limpets turn red when few are left. Below is the mining time, from the first rock you prospect until you enter supercruise or jump, and your pace: the tons that came aboard in that time by the hour, limpets left out. It is worked out again with each ton. While you sit in an SRV, its cargo is listed under the ship's: each mineral in tons, and at the bottom **SRV HOLD**, how full it is: 22 / 72 for the Rhino, only the tons aboard for other SRVs, whose size the game does not tell.
 
 **Hotspots** (top): the hotspots of a ring when you map it, and again when you drop out of supercruise there. The panel stays for 60 seconds, or until you jump to another system.
+
+**Mining spots** (left): on or near a planet where you have mined in an SRV, this lists each spot with its latitude and longitude, its minerals and the tons you refined there. Above them is how many mining locations the planet has, once you have scanned or mapped it. The app counts a ton at the place your SRV is at when it is refined; tons within 5 km of each other belong to one spot. The game itself tells neither where the locations are nor what they hold, so the list knows only what you mined while the app was running.
 
 **Events** (one line at the very bottom, in the middle): what just happened in the game, such as "Landing pad 9" or "Hull 79%", the newest on the left. Danger has a red frame. Each event stays for 60 seconds, and the line holds up to five, as many as fit in the width of the game's window. Choose the events under the **Overlay** tab.
 
@@ -93,7 +97,7 @@ What the panels show.
 | Section | What is in it |
 |---|---|
 | At the top | **Events panel** shows or hides the line at the bottom of the game. **Each event stays** sets for how long, 60 seconds at first |
-| Mining | A switch each for the panels **Rocks and limpets**, **Cargo Hold** and **Hotspots of a ring** |
+| Mining | A switch each for the panels **Rocks and limpets**, **Cargo Hold**, **Hotspots of a ring** and **Mining spots of a planet** |
 | Game events | **All on**, **All off** and **Defaults** for all the events below |
 | Game and ship, Navigation, Science and Exploration, Combat, Missions and community goals | A switch for every event. [Game events](#game-events) lists them all |
 
@@ -175,7 +179,7 @@ A switch and a percentage for each mineral. One that is on has a mark on every r
 
 #### Panels
 
-For each of the four panels: show or hide it, its side (left, center, right) and height (top, upper, center, bottom), and how far to move it from there. **Place on the desktop, not the game** keeps it at one place on the screen. **Reset position** puts one panel back, **Reset all positions** all of them. Dragging them with **Adjust panels** is often quicker.
+For each of the five panels: show or hide it, its side (left, center, right) and height (top, upper, center, bottom), and how far to move it from there. **Place on the desktop, not the game** keeps it at one place on the screen. **Reset position** puts one panel back, **Reset all positions** all of them. Dragging them with **Adjust panels** is often quicker.
 
 <p align="center"><img src="docs/img/section-panels.png" alt="The Panels section: side, height and position of each panel"></p>
 
@@ -273,7 +277,7 @@ The **Overlay** and **Voice** tabs list the same 40 events, each tab with switch
 
 | Event | What it tells | Voice | Overlay |
 |---|---|---|---|
-| Under attack | Your ship, fighter or SRV. Not in combat mode | on |  |
+| Under attack | Your ship, fighter or SRV | on |  |
 | Shields | When they go down or come back | on |  |
 | Hull damage | At each 20 percent step | on | on |
 | Interdicted | By whom | on | on |
@@ -281,8 +285,8 @@ The **Overlay** and **Voice** tabs list the same 40 events, each tab with switch
 | Fighter destroyed | Your own, launched from the ship | on |  |
 | Fighter ready | Rebuilt in the hangar |  |  |
 
-- "Under attack" is said once for each attack, and only while your cockpit is not in combat mode; in combat mode it is only shown, when its **Overlay** switch is on. An attack counts as over after a minute in which the game reports no more of it.
-- Two alarms have a sound of their own, each with a switch under **Combat** in the **Voice** tab, on at first: one when you are under attack, also only outside combat mode, and one when you are being interdicted, in any mode. Each plays its sound, then the spoken call, then the sound once more. When the call is switched off, the sound plays once. Nothing else is spoken in between.
+- "Under attack" is said once for each attack. **Under attack in combat mode too**, a switch in the **Voice** tab that is on at first, decides whether the call and its alarm also come while your cockpit is in combat mode; switched off, an attack is then only shown, when its **Overlay** switch is on. An attack counts as over after a minute in which the game reports no more of it.
+- Two alarms have a sound of their own, each with a switch under **Combat** in the **Voice** tab, on at first: one when you are under attack, and one when you are being interdicted. Each plays its sound, then the spoken call, then the sound once more. When the call is switched off, the sound plays once. Nothing else is spoken in between.
 - The interdiction alarm comes as soon as the game shows that you are being pulled out of supercruise, with "You are being interdicted". Who it was is told when the game writes it down.
 - A drop into a threat tells its level. A place without a threat stays silent.
 - Danger is spoken before anything else that waits.
@@ -301,11 +305,11 @@ The **Overlay** and **Voice** tabs list the same 40 events, each tab with switch
 
 ## Files and privacy
 
-Nothing about your game is stored or sent. The app only reads the game's journal folder and, on Windows, the game's own display settings, to know whether it runs in fullscreen. At launch it looks through your older journals once for the rings you scanned and the types of stations. It connects to the internet only when you click to download a voice model. The links under **About** open in your browser.
+Nothing about your game is sent, and only your mining spots are stored: the planet, the place, and the tons of each mineral, in `mining-spots.txt`. To remove a spot, close the app and delete its line there. The app only reads the game's journal folder and, on Windows, the game's own display settings, to know whether it runs in fullscreen. At launch it looks through your older journals once for the rings you scanned and the types of stations. It connects to the internet only when you click to download a voice model. The links under **About** open in your browser.
 
 | What | On Windows | On Linux |
 |---|---|---|
-| Settings, positions, theme, the place of the app's window, and the app's own error log | `%APPDATA%\AtlasEliteCrew` | `~/.config/AtlasEliteCrew` |
+| Settings, positions, theme, mining spots, the place of the app's window, and the app's own error log | `%APPDATA%\AtlasEliteCrew` | `~/.config/AtlasEliteCrew` |
 | Voice models and the voices you have used | `%LOCALAPPDATA%\AtlasEliteCrew` | `~/.local/share/AtlasEliteCrew` |
 
 Both stay when the app is removed. Delete them by hand if you no longer want them. [PRIVACY.md](PRIVACY.md) has the details.
